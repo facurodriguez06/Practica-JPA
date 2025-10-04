@@ -1,0 +1,109 @@
+Nivel 1 – Fundamentos de persistencia
+
+        Objetivo: familiarizarte con el ciclo de vida de entidades y transacciones.
+
+        Crear una entidad básica Persona con id, nombre y edad.
+
+        Persistí tres personas.
+
+        Recuperá una por su id con find().
+
+        Actualizá el nombre de una y confirmá que cambió.
+
+        Eliminá otra y verificá que no exista más.
+
+        Prueba del ciclo de vida:
+
+        Creá una persona, detachala (em.detach(p)), cambiá su edad y hacé un merge().
+
+        Mostrá la diferencia entre gestionar y desasociar objetos.
+
+Nivel 2 – Relaciones uno a uno y muchos a uno
+
+        Objetivo: practicar @OneToOne y @ManyToOne.
+
+        Persona–Domicilio (One-to-One)
+
+        Una Persona tiene un Domicilio (calle y ciudad).
+
+        Configurá cascade = CascadeType.PERSIST.
+
+        Persistí la persona y verificá que también se guardó su domicilio.
+
+        Seteá el domicilio a null y aplicá orphanRemoval = true para comprobar que se elimina el registro.
+
+        Empleado–Departamento (Many-to-One)
+
+        Un Empleado pertenece a un Departamento.
+
+        Creá 2 departamentos y 4 empleados distribuidos entre ellos.
+
+        Consultá con JPQL:
+        SELECT e FROM Empleado e WHERE e.depto.nombre = 'Ventas'.
+
+🔗 Nivel 3 – Relaciones uno a muchos y muchos a muchos
+
+        Objetivo: practicar colecciones y estrategias de carga (fetch).
+
+        Factura–Item (One-to-Many)
+
+        Una factura tiene varios ítems.
+
+        Configurá cascade = CascadeType.ALL y fetch = FetchType.LAZY.
+
+        Persistí una factura con tres ítems y consultá el total usando un JOIN FETCH:
+
+        SELECT f FROM Factura f JOIN FETCH f.items WHERE f.id = :id
+
+
+        Persona–Curso (Many-to-Many)
+
+        Una persona puede estar en varios cursos, y un curso tener varias personas.
+
+        Usá @JoinTable como en el ejemplo del documento.
+
+        Persistí 2 personas y 3 cursos, relacionándolos entre sí.
+
+        Consultá los cursos de una persona usando JPQL.
+
+🧮 Nivel 4 – JPQL y Named Queries
+
+        Objetivo: escribir y reutilizar consultas más avanzadas.
+
+        Consultas con filtros y agregaciones
+
+        Escribí una query que muestre todas las personas activas (Estado.ACTIVO).
+
+        Otra con agregación: SELECT COUNT(p) FROM Persona p WHERE p.estado = 'ACTIVO'.
+
+        Usá LIKE, ORDER BY, BETWEEN y JOIN.
+
+        NamedQuery reutilizable
+
+        Creá una @NamedQuery para buscar personas por ciudad (Persona.buscarPorCiudad).
+
+        Ejecutala varias veces cambiando el parámetro :ciudad.
+
+💣 Nivel 5 – Ejercicios integradores
+
+        Objetivo: combinar relaciones, JPQL y cascada en un pequeño proyecto.
+
+        Sistema de pedidos
+
+        Entidades: Cliente, Pedido, Producto, DetallePedido.
+
+        Relaciones:
+
+        Cliente → Pedido (One-to-Many)
+
+        Pedido → DetallePedido (One-to-Many con cascade)
+
+        DetallePedido → Producto (Many-to-One)
+
+        Persistí un cliente con 2 pedidos, cada uno con varios productos.
+
+        Consultá con JPQL:
+
+        Todos los pedidos de un cliente específico.
+
+        Los productos más vendidos (SELECT d.producto.nombre, COUNT(d) FROM DetallePedido d GROUP BY d.producto.nombre).

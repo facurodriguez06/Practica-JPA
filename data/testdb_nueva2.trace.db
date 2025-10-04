@@ -1,0 +1,4 @@
+2025-10-03 22:02:25.966265-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM EMPLEADO DOMICILIO [*]DEPARTAMENTO"
+Syntax error in SQL statement "SELECT * FROM EMPLEADO DOMICILIO [*]DEPARTAMENTO"; SQL statement:
+SELECT * FROM EMPLEADO DOMICILIO DEPARTAMENTO [42000-240]
