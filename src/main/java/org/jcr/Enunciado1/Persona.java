@@ -19,5 +19,15 @@ public class Persona {
     @OneToOne(cascade = CascadeType.PERSIST, orphanRemoval = true, fetch = FetchType.EAGER)
     @JoinColumn(name="domicilio_id", unique = true)
     private Domicilio domicilio;
+
+    @ManyToMany(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "persona_curso",
+            joinColumns        = @JoinColumn(name = "persona_id"),
+            inverseJoinColumns = @JoinColumn(name = "curso_id")
+    )
+    private java.util.List<Curso> cursos = new java.util.ArrayList<>();
+
+    public void addCurso(Curso c) { this.cursos.add(c); }
 }
 

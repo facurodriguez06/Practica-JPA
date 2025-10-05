@@ -17,10 +17,11 @@ public class Item {
     private String descripcion;
 
     @Column(name = "precioUnitario", nullable = false, length = 120)
-    private double precioUnitario;
+    private BigDecimal precioUnitario;
 
     @Column(name="Cantidad", nullable = false, length = 120)
     private int cantidad;
+
 
     @Transient
     public BigDecimal getSubtotal() {

@@ -25,6 +25,8 @@ private long id;
 @JoinColumn(name = "factura_id")
 private List<Item> items = new ArrayList<>();
 
+public void addItem(Item i) { items.add(i); }
+
     @Transient
     public BigDecimal getTotal() {
         return items.stream()

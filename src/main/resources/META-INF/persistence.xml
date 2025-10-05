@@ -13,6 +13,9 @@
         <class>org.jcr.Enunciado1.Domicilio</class>
         <class>org.jcr.Enunciado1.Empleado</class>
         <class>org.jcr.Enunciado1.Departamento</class>
+        <class>org.jcr.Enunciado1.Curso</class>
+        <class>org.jcr.Enunciado1.Factura</class>
+        <class>org.jcr.Enunciado1.Item</class>
 
         <properties>
             <!-- Configuración JDBC -->
